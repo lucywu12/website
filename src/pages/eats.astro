@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro'
+import Icon from '../components/Icon.astro'
+import eats from '../data/eats.json'
+import places from '../data/places.json'
+const cities = [...new Set(places.map((p) => p.city))]
+const when = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })
+---
+<Base title="Eats">
+  <h1>Eats</h1>
+  <h2>Pick something</h2>
+  <div class="tray">
+    {eats.map((e) => (
+      <button type="button" data-food={e.id} aria-pressed="false"><Icon name={e.id} size={54} /><span>{e.name}</span></button>
+    ))}
+  </div>
+  <div aria-live="polite">
+    {eats.map((e) => (
+      <article class="plate" data-plate={e.id} hidden>
+        <h3>{e.place || e.name}</h3>
+        <p class:list={[!e.note && 'todo']}>{e.note || 'Where to get it and what to order goes here.'}</p>
+        {e.pairing && <p><em>Best paired with: {e.pairing}</em></p>}
+      </article>
+    ))}
+  </div>
+  <h2>Tables I've booked</h2>
+  {cities.map((c) => (
+    <section>
+      <span class="label">{c}</span>
+      <ul class="places">
+        {places.filter((p) => p.city === c).map((p) => (
+          <li><b>{p.name}</b> <small>{when(p.date)}</small>{p.note && <em>{p.note}</em>}</li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>

@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro'
+import Polaroids from '../components/Polaroids.astro'
+import { projects } from '../data/projects'
+// Newest first; projects without a year go last.
+const years = [...new Set(projects.map((p) => p.year))].sort((a, b) => (b || '0').localeCompare(a || '0'))
+---
+<Base title="Projects">
+  <h1>Projects</h1>
+  {years.map((y) => (
+    <section class="year">
+      <h2>{y || 'Also'}</h2>
+      <ul>
+        {projects.filter((p) => p.year === y).map((p) => (
+          <li>
+            {p.href ? <a href={p.href}>{p.title}</a> : <b>{p.title}</b>}
+            <span class="label">{p.tag}</span>
+            {p.text && <p>{p.text}</p>}
+            {p.photos && <Polaroids photos={p.photos} caption={p.title} />}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>

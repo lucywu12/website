@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro'
+import Tea from '../components/Tea.astro'
+import { getBooks } from '../lib/books'
+import { site } from '../data/site'
+const books = await getBooks()
+const groups = [
+  { id: 'personal', label: 'On my own' },
+  { id: 'club', label: 'With book club' },
+]
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+---
+<Base title="Books">
+  <h1>Books</h1>
+  {groups.map((g) => {
+    const shelf = books.filter((b) => b.shelf === g.id)
+    return (
+      <section>
+        <h2>{g.label}</h2>
+        {g.id === 'club' && (
+          <p class:list={['blurb', !site.bookClubBlurb && 'todo']}>{site.bookClubBlurb || 'Your book club blurb goes here.'}</p>
+        )}
+        {g.id === 'club' && <p><a href={site.bookClub}>Visit the SF Book Club →</a></p>}
+        <div class="spines">
+          {shelf.map((b, i) => (
+            <button type="button" class="spine" data-book={slug(b.title)} aria-pressed={i === 0 ? 'true' : 'false'}>
+              <span>{b.title}</span><span>{b.author.split(' ').pop()}</span>
+            </button>
+          ))}
+        </div>
+        <div aria-live="polite">
+          {shelf.map((b, i) => (
+            <article class="detail" data-detail={slug(b.title)} hidden={i !== 0}>
+              <div class="book3d">
+                <div class="cover">
+                  {b.cover ? <img src={b.cover} alt={`Cover of ${b.title}`} loading="lazy" /> : <span>{b.title}</span>}
+                </div>
+              </div>
+              <div>
+                <h3>{b.title}</h3>
+                <p class="by">{b.author}</p>
+                <p class="stars" aria-label={b.rating ? `Rated ${b.rating} out of 5` : 'Not rated yet'}>
+                  {[1, 2, 3, 4, 5].map((n) => <span class:list={{ full: b.rating && n <= b.rating }}>★</span>)}
+                </p>
+                <p class:list={[!b.thoughts && 'todo']}>{b.thoughts || 'Your thoughts go here.'}</p>
+                {b.pairing && <p><em>Best paired with: {b.pairing}</em></p>}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    )
+  })}
+  <Tea />
+  {site.goodreads && <p><a href={site.goodreads}>More on Goodreads →</a></p>}
+</Base>

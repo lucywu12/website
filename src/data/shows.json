@@ -1,0 +1,228 @@
+[
+ {
+  "date": "2027-05-01",
+  "artist": "Lola Young",
+  "venue": "Bill Graham Civic Auditorium",
+  "city": "San Francisco",
+  "upcoming": true,
+  "release": {
+   "album": "I’m Only F**king Myself",
+   "art": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02a5e839a3959bf5b15344927c",
+   "uri": "spotify:album:5jUCvcrzCNng7N3iNVY4ts"
+  }
+ },
+ {
+  "date": "2027-04-30",
+  "artist": "Remi Wolf",
+  "venue": "Greek Theatre",
+  "city": "Berkeley",
+  "upcoming": true,
+  "release": {
+   "album": "Mud",
+   "art": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02fa3db827a24dd8dbaa1bf245",
+   "uri": "spotify:album:19cvoEE5d3pMkxLFL5TsAG"
+  }
+ },
+ {
+  "date": "2026-11-24",
+  "artist": "Steve Lacy",
+  "venue": "Bill Graham Civic Auditorium",
+  "city": "San Francisco",
+  "release": {
+   "album": "Oh yeah?",
+   "art": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e024ea9ba86cd9506a004bab042",
+   "uri": "spotify:album:289GZwycrFReuNB706obBx"
+  }
+ },
+ {
+  "date": "2026-10-23",
+  "artist": "Julia Wolf",
+  "venue": "The Warfield",
+  "city": "San Francisco",
+  "release": {
+   "album": "PRESSURE",
+   "art": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02a89fdceada45b52f0de8601c",
+   "uri": "spotify:album:4vIzHHL3D8TacHTRQzYIYe"
+  }
+ },
+ {
+  "date": "2026-10-16",
+  "artist": "Vulfpeck",
+  "venue": "Greek Theatre",
+  "city": "Berkeley",
+  "release": {
+   "album": "Clarity of Cal",
+   "art": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02a41dfd7aa0fb93cfb3b896a9",
+   "uri": "spotify:album:2yImgiwCG9KZnxzgulVthl"
+  }
+ },
+ {
+  "date": "2026-09-27",
+  "artist": "Portola Festival",
+  "venue": "Pier 80",
+  "city": "San Francisco",
+  "kind": "festival",
+  "set": "dj",
+  "release": {
+   "album": "The Lobby",
+   "art": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0255c1bd0394804c612646e448",
+   "uri": "spotify:album:2gWytF2ZcOP1JRxwQ8xPWE",
+   "by": "VTSS"
+  },
+  "saw": [
+   "VTSS"
+  ]
+ },
+ {
+  "date": "2026-09-18",
+  "artist": "ATRIP & DJ BORING",
+  "venue": "The Foundry",
+  "city": "San Francisco",
+  "kind": "dj set",
+  "release": {
+   "album": "langur",
+   "art": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0278164d70f6251653e1d5d113",
+   "uri": "spotify:album:530mI0lrEu4XhPNldLztvW"
+  },
+  "set": "dj"
+ },
+ {
+  "date": "2026-09-12",
+  "artist": "BL3SS",
+  "venue": "The Independent",
+  "city": "San Francisco",
+  "kind": "dj set",
+  "release": {
+   "album": "skinny love",
+   "art": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02e05d3f36c946f13a1e8c5190",
+   "uri": "spotify:album:33dGLGQEX6UV8d4qnQPF1d"
+  },
+  "set": "dj"
+ },
+ {
+  "date": "2026-09-12",
+  "artist": "Ryan Beatty",
+  "venue": "The Masonic",
+  "city": "San Francisco",
+  "release": {
+   "album": "Calico",
+   "art": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02f33f965a88903d15a1ae3e10",
+   "uri": "spotify:album:5OWpskyoZl9UMkHQwgA05O"
+  }
+ },
+ {
+  "date": "2026-08-22",
+  "artist": "Mindchatter",
+  "venue": "The Foundry",
+  "city": "San Francisco",
+  "kind": "dj set",
+  "release": {
+   "album": "Giving Up On Words",
+   "art": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02f146d7fe1254c6087334eb48",
+   "uri": "spotify:album:05E2vuOAf8vZCB8gLIlwlx"
+  },
+  "set": "dj"
+ },
+ {
+  "date": "2026-07-31",
+  "artist": "Pegassi",
+  "venue": "1015 Folsom",
+  "city": "San Francisco",
+  "kind": "dj set",
+  "release": {
+   "album": "Slow Down",
+   "art": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e026355752990844fae33d1fe27",
+   "uri": "spotify:album:70Z2shPYw9nm8BypfqDL6G"
+  },
+  "set": "dj"
+ },
+ {
+  "date": "2026-03-21",
+  "artist": "FKA twigs",
+  "venue": "Madison Square Garden",
+  "city": "New York",
+  "release": {
+   "album": "EUSEXUA Afterglow",
+   "art": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e026089c0f46246e83c090eb0ad",
+   "uri": "spotify:album:0v1sQbOCM2xDdIYA0XYapM"
+  }
+ },
+ {
+  "date": "2026-03-03",
+  "artist": "Blood Orange",
+  "venue": "The Anthem",
+  "city": "Washington, DC",
+  "release": {
+   "album": "Essex Honey",
+   "art": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e020710ea6bfb5a1208a5105693",
+   "uri": "spotify:album:5RUma3H9uzDLXxwT7JzTel"
+  }
+ },
+ {
+  "date": "2025-10-25",
+  "artist": "Magdalena Bay",
+  "venue": "The Anthem",
+  "city": "Washington, DC",
+  "release": {
+   "album": "Imaginal Disk",
+   "art": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02a3390485ba30a0a99feaa0dd",
+   "uri": "spotify:album:2Htq1sHgmdGffojIBM6Q1s"
+  }
+ },
+ {
+  "date": "2025-10-05",
+  "artist": "Lorde",
+  "venue": "The Anthem",
+  "city": "Washington, DC",
+  "release": {
+   "album": "Virgin",
+   "art": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0223d41bf736920a032e222a78",
+   "uri": "spotify:album:28bHj2enHkHVFLwuWmkwlQ"
+  }
+ },
+ {
+  "date": "2025-08-14",
+  "artist": "Men I Trust",
+  "venue": "Woodland Park Zoo",
+  "city": "Seattle",
+  "release": {
+   "album": "Equus Caballus",
+   "art": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02dcfa162250c7d0feed61d638",
+   "uri": "spotify:album:7dJPDPUi94jA91VxG4vZb3"
+  }
+ },
+ {
+  "date": "2025-07-27",
+  "artist": "josh conway",
+  "venue": "Madame Lou's",
+  "city": "Seattle",
+  "kind": "The Marías aftershow",
+  "release": {
+   "album": "plum",
+   "art": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e020d220d2c33e9f66dc4948a4e",
+   "uri": "spotify:album:61jHjRFqnc0XBx4hxcA6rG"
+  }
+ },
+ {
+  "date": "2025-07-27",
+  "artist": "The Marías",
+  "venue": "WAMU Theater",
+  "city": "Seattle",
+  "release": {
+   "album": "Submarine",
+   "art": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e028aa339341a0b0c813909c831",
+   "uri": "spotify:album:03guxdOi12XJbnvxvxbpwG"
+  }
+ },
+ {
+  "date": "2025-06-06",
+  "artist": "Malcolm Todd",
+  "venue": "Showbox SoDo",
+  "city": "Seattle",
+  "release": {
+   "album": "Malcolm Todd",
+   "art": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0287607b2c8f5f52f1f057be0d",
+   "uri": "spotify:album:6IkS2cDHxaYVkJueCPSdFs"
+  }
+ }
+]

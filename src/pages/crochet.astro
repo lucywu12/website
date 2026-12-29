@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro'
+import Icon from '../components/Icon.astro'
+import makes from '../data/crochet.json'
+---
+<Base title="Crochet">
+  <h1>Crochet</h1>
+  {makes.length ? (
+    <div class="tiles">
+      {makes.map((m: any) => (
+        <article class="tile">
+          {m.photo && <img src={m.photo} alt={m.name} loading="lazy" />}
+          <h3>{m.name}</h3>
+          <p>{[m.yarn, m.pattern, m.madeFor].filter(Boolean).join(' · ')}</p>
+          {m.note && <p><em>{m.note}</em></p>}
+        </article>
+      ))}
+    </div>
+  ) : <div class="empty"><Icon name="yarn" size={56} /><p>Still on the hook.</p></div>}
+</Base>

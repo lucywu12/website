@@ -1,63 +1,31 @@
-# Chiri 🌸
+# Lucy's site
 
-![screenshot-light](public/screenshots/screenshot-light.png)
-![screenshot-dark](public/screenshots/screenshot-dark.png)
+Astro, static. `pnpm install`, then `pnpm dev`.
 
-Chiri is a minimal blog theme built with [Astro](https://astro.build), offering customization options while preserving its clean aesthetic.
+## Filling the shelves
 
-Check the [demo](https://chiri.the3ash.com/) for more details.
+Everything you edit lives in `src/data/`.
 
-## Features
+| File | One entry looks like |
+|---|---|
+| `books.json` | `{ "title": "", "author": "", "shelf": "personal" or "club", "rating": 4, "thoughts": "", "pairing": "", "cover": "" }` |
+| `favorites.json` | `"artists": ["Name"]`, `"albums"` and `"classical"`: `[{ "title", "artist", "art", "uri": "spotify:album:…" }]`, `"wrapped": { "year", "songs": [{ "title", "artist", "art", "uri" }] }` |
+| `shows.json` | `{ "date": "YYYY-MM-DD", "artist": "", "venue": "", "city": "", "upcoming": true }` |
+| `eats.json` | `{ "id": "croissant", "name": "", "place": "", "note": "", "pairing": "" }` (`id` picks the drawing) |
+| `crochet.json` | `{ "name": "", "photo": "/crochet/scarf.jpg", "yarn": "", "pattern": "", "madeFor": "", "note": "" }` |
+| `projects.ts` | Titles, blurbs, icons, links and `photos` (files in `public/`) |
+| `places.json` | `{ "name": "", "city": "", "date": "YYYY-MM-DD", "note": "" }` |
+| `writing.json` | `{ "title": "", "where": "", "text": "", "href": "" }` |
+| `site.ts` | Design choice, book club blurb, Goodreads and footer links |
 
-- [x] Build with Astro
-- [x] Responsive
-- [x] Light / Dark mode
-- [x] MDX
-- [x] KaTeX
-- [x] Sitemap
-- [x] OpenGraph
-- [x] RSS
+Entries are wrapped in a list: `[ {...}, {...} ]`. Photos go in `public/`.
+Shows marked `upcoming` tell visitors where you will be. Move them by removing that flag once they pass.
+Music plays through Spotify embeds. Book covers load from Open Library and Apple.
 
-## Getting Started
+## Books from Notion (optional)
 
-1. [Fork](https://github.com/the3ash/astro-chiri/fork) this repository, or use this template to [create a new repository](https://github.com/new?template_name=astro-chiri&template_owner=the3ash).
+1. Make a Notion database with these properties: Title (title), Author (text), Shelf (select: personal, club), Rating (number), Thoughts (text), Pairing (text), Cover (files and media, using a link).
+2. Create an internal integration at notion.so, then add it to the database under ••• → Add connections.
+3. Put the token and the database's data source ID in `.env` (see `.env.example`) and in your host's environment variables.
 
-2. Run the following commands:
-
-   ```bash
-   git clone <your-repo-url>
-
-   cd <your-repo-name>
-
-   pnpm install
-
-   pnpm dev
-   ```
-
-3. Edit `src/config.ts` and `src/content/about/about.md` to your liking.
-
-4. Use `pnpm new <title>` to create new posts, or add your posts to `src/content/posts`.
-
-5. You need to set adapter as follows before deploying to Netlify, Vercel, or other platforms, but you can set `linkCard` to `false` in `src/config.ts` to skip this step:
-   - **Netlify**: `pnpm add @astrojs/netlify` and add `adapter: netlify()` in `astro.config.ts`.
-   - **Vercel**: `pnpm add @astrojs/vercel` and add `adapter: vercel()` in `astro.config.ts`.
-   - **Static (e.g. GitHub Pages)**: `pnpm add @astrojs/static` and add `adapter: static()` in `astro.config.ts`.
-   - Refer to [Astro Deployment Guides](https://docs.astro.build/en/guides/deploy/) for more details.
-
-&emsp;[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start) [![Deploy to Vercel](https://vercel.com/button)](https://vercel.com/new)
-
-## Commands
-
-- `pnpm new <title>` - Create a new post (use `_title` for drafts)
-- `pnpm update-theme` - Update the theme to the latest version
-
-## References
-
-- https://paco.me/
-- https://benji.org/
-- https://shud.in/
-- https://retypeset.radishzz.cc/
-
-## License
-
-MIT
+The site reads Notion when it builds, so redeploy after editing. This has not been run against a real database yet.

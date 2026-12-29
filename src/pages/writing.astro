@@ -1,14 +1,15 @@
 ---
-import IndexLayout from '@/layouts/IndexLayout.astro'
-import PostList from '@/components/widgets/PostList.astro'
-import { themeConfig } from '@/config'
-import { getSortedFilteredPosts } from '@/utils/draft'
-
-const posts = await getSortedFilteredPosts()
+import Base from '../layouts/Base.astro'
+import writing from '../data/writing.json'
 ---
-
-<IndexLayout title={`Writing — ${themeConfig.site.title}`} description={themeConfig.site.description}>
-  <main>
-    <PostList posts={posts} />
-  </main>
-</IndexLayout>
+<Base title="Writing">
+  <h1>Writing</h1>
+  {writing.map((w) => (
+    <a class="tile" href={w.href}>
+      <span class="label">{w.where}</span>
+      <h3>{w.title}</h3>
+      {w.text && <p>{w.text}</p>}
+    </a>
+  ))}
+  <p class="todo">More pieces to come.</p>
+</Base>

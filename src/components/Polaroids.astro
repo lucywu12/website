@@ -1,0 +1,9 @@
+---
+// photos: paths under public/, e.g. '/photos/treehacks-1.jpg'. Empty shows blank frames.
+const { photos = [], caption } = Astro.props
+---
+<div class="polaroids">
+  {photos.length
+    ? photos.map((src: string) => <figure><img src={src} alt={caption} loading="lazy" /><figcaption>{caption}</figcaption></figure>)
+    : [1, 2, 3].map(() => <figure><div class="blank">photo</div><figcaption>{caption}</figcaption></figure>)}
+</div>

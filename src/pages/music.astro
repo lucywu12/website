@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro'
+import shows from '../data/shows.json'
+import favorites from '../data/favorites.json'
+import Record from '../components/Record.astro'
+import Polaroids from '../components/Polaroids.astro'
+const all = shows as any[]
+const byDate = [...all].sort((a, b) => b.date.localeCompare(a.date))
+const past = byDate.filter((s) => !s.upcoming)
+const groups = [
+  { id: 'concerts', label: 'Concerts', list: past.filter((s) => s.set !== 'dj') },
+  { id: 'dj', label: 'DJ sets & EDM', list: past.filter((s) => s.set === 'dj') },
+  { id: 'next', label: 'Coming up', list: byDate.filter((s) => s.upcoming).reverse() },
+]
+const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+const records = favorites.albums as any[]
+const classical = favorites.classical as any[]
+const wrapped = favorites.wrapped
+---
+<Base title="Music">
+  <h1>Music</h1>
+  <div data-tabs class="music-tabs">
+    <div class="chips">
+      <button type="button" data-tab="records" aria-pressed="true">Record shop</button>
+      {groups.map((g) => <button type="button" data-tab={g.id} aria-pressed="false">{g.label}</button>)}
+    </div>
+
+    <div data-panel="records" class="shop">
+      <div>
+        <div class="deck" id="deck">
+          <div class="platter"><div class="lp"><img id="deck-art" alt="" hidden /></div></div>
+          <div class="arm"></div>
+          <p class="label" id="deck-label">pick a record</p>
+        </div>
+        <h3>On repeat lately</h3>
+        <p class="artists">{favorites.artists.map((a: string) => <span>{a}</span>)}</p>
+      </div>
+      <div data-tabs class="library">
+        <div class="folder-tabs">
+          <button type="button" data-tab="modern" aria-pressed="true">Modern</button>
+          <button type="button" data-tab="classical" aria-pressed="false">Classical</button>
+          <button type="button" data-tab="wrapped" aria-pressed="false">Wrapped {wrapped.year}</button>
+        </div>
+        <div class="shelfbox" data-panel="modern"><div class="crate">{records.map((r) => <Record {...r} />)}</div></div>
+        <div class="shelfbox" data-panel="classical" hidden><div class="crate">{classical.map((r) => <Record {...r} />)}</div></div>
+        <div class="shelfbox" data-panel="wrapped" hidden>
+          <ol class="wrapped">
+            {wrapped.songs.map((t, i) => (
+              <li>
+                <button type="button" data-uri={t.uri} data-title={t.title} data-artist={t.artist} data-art={t.art}>
+                  <span class="rank">{i + 1}</span><img src={t.art} alt="" loading="lazy" /><span><b>{t.title}</b><small>{t.artist}</small></span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    {groups.map((g) => (
+      <div data-panel={g.id} hidden>
+        <div class="cards">
+          {g.list.map((s) => (
+          <div class="flip">
+            <div class="inner">
+              <div class="face front">
+                <button type="button" class="turn" data-flip aria-label={`${s.artist}, ${s.city}, ${fmt(s.date)}. Show details`}></button>
+                <div class="art">
+                  {s.release ? <img src={s.release.art} alt="" loading="lazy" /> : <span class="poster">{s.artist}</span>}
+                  {s.release && (
+                    <button type="button" class="listen" data-uri={s.release.uri} data-title={s.release.album} data-artist={s.release.by ?? s.artist} data-art={s.release.art} aria-label={`Play or pause ${s.release.album} by ${s.release.by ?? s.artist}`}>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M8 5l11 7-11 7z" /><path class="stop" d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+                    </button>
+                  )}
+                </div>
+                <span class="caption"><b>{s.artist}</b><span>{s.city}</span><span>{fmt(s.date)}</span></span>
+              </div>
+              <div class="face back" inert>
+                <b>{s.artist}</b>
+                <span>{s.venue}<br />{s.city}</span>
+                {s.kind && s.kind !== 'dj set' && s.kind !== 'festival' && <span class="album">{s.kind}</span>}
+                {s.saw && <span class="album">saw {s.saw.join(', ')}</span>}
+                {s.release && <em class="album">{s.release.album}</em>}
+                <span class="actions"><button type="button" data-flip>turn back</button></span>
+              </div>
+            </div>
+          </div>
+          ))}
+        </div>
+        {g.id === 'dj' && (
+          <section>
+            <h2>Polaroids from Portola</h2>
+            <Polaroids caption="Portola 2026" />
+          </section>
+        )}
+      </div>
+    ))}
+  </div>
+</Base>

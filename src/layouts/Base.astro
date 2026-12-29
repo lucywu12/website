@@ -1,0 +1,50 @@
+---
+import { ClientRouter } from 'astro:transitions'
+import '@fontsource-variable/eb-garamond'
+import '@fontsource-variable/eb-garamond/wght-italic.css'
+import '@fontsource-variable/fraunces'
+import '@fontsource-variable/caveat'
+import '@fontsource-variable/inter'
+import '../styles/global.css'
+import { site } from '../data/site'
+const { title } = Astro.props
+const path = Astro.url.pathname.replace(/\/$/, '') || '/'
+const nav = ['projects', 'writing', 'books', 'music', 'eats', 'crochet']
+const themes = ['paper', 'handmade', 'press']
+---
+<!doctype html>
+<html lang="en" data-theme={site.theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} · ${site.name}` : site.name}</title>
+    <meta name="description" content={site.description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <ClientRouter />
+    {import.meta.env.DEV && (
+      <script is:inline>
+        const t = localStorage.getItem('theme-preview'); if (t) document.documentElement.dataset.theme = t
+      </script>
+    )}
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="mark" href="/">{site.name}</a>
+        <nav aria-label="Main">
+          {nav.map((n) => <a href={`/${n}`} aria-current={path === `/${n}` ? 'page' : undefined}>{n}</a>)}
+        </nav>
+      </header>
+      <main><slot /></main>
+      <footer>{site.links.map((l) => <a href={l.href}>{l.label}</a>)}</footer>
+    </div>
+
+    {import.meta.env.DEV && (
+      <div class="themes" transition:persist="themes" role="group" aria-label="Design options (only visible while previewing)">
+        <span>try a look</span>
+        {themes.map((t) => <button type="button" data-theme-pick={t}>{t}</button>)}
+      </div>
+    )}
+    <script>import '../scripts/site'</script>
+  </body>
+</html>

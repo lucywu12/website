@@ -1,0 +1,143 @@
+{
+ "artists": [
+  "Don Toliver",
+  "strongboi",
+  "Dev Lemons",
+  "SIENNA SPIRO",
+  "Lana Del Rey",
+  "Adele",
+  "Remi Wolf",
+  "Slayyyter",
+  "Steve Lacy",
+  "Mitski"
+ ],
+ "albums": [
+  {
+   "title": "Calico",
+   "artist": "Ryan Beatty",
+   "art": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02f33f965a88903d15a1ae3e10",
+   "uri": "spotify:album:5OWpskyoZl9UMkHQwgA05O"
+  },
+  {
+   "title": "you seem pretty sad for a girl so in love",
+   "artist": "Olivia Rodrigo",
+   "art": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e025cf234eeb7a2edf44bf64a46",
+   "uri": "spotify:album:3WZZF72ihlKPZBS4zSsNHl"
+  },
+  {
+   "title": "EUSEXUA Afterglow",
+   "artist": "FKA twigs",
+   "art": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e026089c0f46246e83c090eb0ad",
+   "uri": "spotify:album:0v1sQbOCM2xDdIYA0XYapM"
+  },
+  {
+   "title": "Mud",
+   "artist": "Remi Wolf",
+   "art": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02fa3db827a24dd8dbaa1bf245",
+   "uri": "spotify:album:19cvoEE5d3pMkxLFL5TsAG"
+  },
+  {
+   "title": "Oh yeah?",
+   "artist": "Steve Lacy",
+   "art": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e024ea9ba86cd9506a004bab042",
+   "uri": "spotify:album:289GZwycrFReuNB706obBx"
+  },
+  {
+   "title": "Blue Island",
+   "artist": "Ravyn Lenae",
+   "art": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e023ab7676f57b866dd4bb04805",
+   "uri": "spotify:album:7I4OxTeNnQgLalOEJZzBqG"
+  },
+  {
+   "title": "Music, Fashion, Film",
+   "artist": "Charli xcx",
+   "art": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02238e2ff91714a8db91b8a64d",
+   "uri": "spotify:album:4bR7pd6TVS53l24qFV4wI8"
+  },
+  {
+   "title": "Pylon",
+   "artist": "beabadoobee",
+   "art": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0212c805544ba208842da0d9f3",
+   "uri": "spotify:album:310lmJwtNvQv6SERdmD34Z"
+  },
+  {
+   "title": "HOW TO QUIT SMOKING",
+   "artist": "Dominic Fike",
+   "art": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e027a5456ace4c059df03b973ee",
+   "uri": "spotify:album:4JxUxYheA8Xs2dvEZTWsyg"
+  }
+ ],
+ "classical": [
+  {
+   "title": "Fantasie & Sonatinas",
+   "artist": "Franz Schubert",
+   "art": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e020d75cc2864f4a1b5ac79af03",
+   "uri": "spotify:album:1bynawAcgMjEsM7HUgYasz"
+  }
+ ],
+ "wrapped": {
+  "year": 2026,
+  "songs": [
+   {
+    "title": "the feeling",
+    "artist": "Steve Lacy",
+    "uri": "spotify:track:1OWBh1eVxUdA1Z6UA8r4nh",
+    "art": "https://i.scdn.co/image/ab67616d00001e024ea9ba86cd9506a004bab042"
+   },
+   {
+    "title": "is it cool? (feat. SZA)",
+    "artist": "Steve Lacy, SZA",
+    "uri": "spotify:track:0zprBQpAaNFdV82NqjyiNx",
+    "art": "https://i.scdn.co/image/ab67616d00001e024ea9ba86cd9506a004bab042"
+   },
+   {
+    "title": "HARD",
+    "artist": "FKA twigs",
+    "uri": "spotify:track:5AzO8bswSqsYtJIfVA2BqX",
+    "art": "https://i.scdn.co/image/ab67616d00001e026089c0f46246e83c090eb0ad"
+   },
+   {
+    "title": "oh my love",
+    "artist": "FKA twigs",
+    "uri": "spotify:track:5dEJc0rHuTVxtl1xljDbRv",
+    "art": "https://i.scdn.co/image/ab67616d00001e02da500ca98cc1971375daab32"
+   },
+   {
+    "title": "Losing You",
+    "artist": "Solange",
+    "uri": "spotify:track:5hR0wTnydz6lmErOV4c0sp",
+    "art": "https://i.scdn.co/image/ab67616d00001e024c6a71f3fc50ec1fce3f8f28"
+   },
+   {
+    "title": "Mind Loaded",
+    "artist": "Blood Orange",
+    "uri": "spotify:track:04KHyqdGs5sVEWX6UnukF2",
+    "art": "https://i.scdn.co/image/ab67616d00001e020710ea6bfb5a1208a5105693"
+   },
+   {
+    "title": "show you me",
+    "artist": "Steve Lacy",
+    "uri": "spotify:track:4f50UTC41M2Ah5itifSGE5",
+    "art": "https://i.scdn.co/image/ab67616d00001e024ea9ba86cd9506a004bab042"
+   },
+   {
+    "title": "nice shoes / in your world",
+    "artist": "Steve Lacy",
+    "uri": "spotify:track:3HiQJBnNtDkugJdUasvFl9",
+    "art": "https://i.scdn.co/image/ab67616d00001e024ea9ba86cd9506a004bab042"
+   },
+   {
+    "title": "Cheap Hotel",
+    "artist": "FKA twigs",
+    "uri": "spotify:track:0e1uc5DXpXzLBzQqBc4r20",
+    "art": "https://i.scdn.co/image/ab67616d00001e026089c0f46246e83c090eb0ad"
+   },
+   {
+    "title": "I’d Rather Be Alone",
+    "artist": "Tinashe",
+    "uri": "spotify:track:0x8cODaGoDQk7pPFxWbGq2",
+    "art": "https://i.scdn.co/image/ab67616d00001e02f8dc54881b35310061266cdf"
+   }
+  ]
+ }
+}
