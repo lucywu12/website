@@ -240,3 +240,7 @@ html:has(#player:not([hidden])) .wrap { padding-bottom: 9rem; }
 .places small { font: .72rem var(--sans); color: var(--soft); }
 .places em { display: block; color: var(--soft); }
 .tile + .todo { margin-top: 1.5rem; }
+
+.deck-note { color: var(--soft); margin: -.75rem 0 1.5rem; text-align: center; white-space: pre-line; }
+.flip .back { overflow-y: auto; }
+.flip .note { font-size: .85rem; white-space: pre-line; }

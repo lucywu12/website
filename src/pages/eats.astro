@@ -2,12 +2,14 @@
 import Base from '../layouts/Base.astro'
 import Icon from '../components/Icon.astro'
 import eats from '../data/eats.json'
+import text from '../data/text.json'
 import places from '../data/places.json'
 const cities = [...new Set(places.map((p) => p.city))]
 const when = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })
 ---
 <Base title="Eats">
   <h1>Eats</h1>
+  {text.eatsIntro && <p class="blurb">{text.eatsIntro}</p>}
   <h2>Pick something</h2>
   <div class="tray">
     {eats.map((e) => (

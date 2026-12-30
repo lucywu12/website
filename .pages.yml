@@ -1,0 +1,165 @@
+# The editor at app.pagescms.org. Only people with write access to this repo can sign in as managers.
+# Saving removes any key that is not listed here, so add new data fields to this file too.
+media:
+  input: public/photos
+  output: /photos
+
+content:
+  - name: favorites
+    label: "Music: record shop"
+    type: file
+    path: src/data/favorites.json
+    fields:
+      - name: albums
+        label: Modern albums
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - { name: title, label: "Title", type: string }
+          - { name: artist, label: "Artist", type: string }
+          - { name: note, label: "Your description", type: text }
+          - { name: uri, label: "Spotify URI", type: string }
+          - { name: art, label: "Cover image link", type: string }
+      - name: classical
+        label: Classical albums
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - { name: title, label: "Title", type: string }
+          - { name: artist, label: "Artist", type: string }
+          - { name: note, label: "Your description", type: text }
+          - { name: uri, label: "Spotify URI", type: string }
+          - { name: art, label: "Cover image link", type: string }
+      - { name: artists, label: "On repeat lately", type: string, list: true }
+      - name: wrapped
+        label: Wrapped
+        type: object
+        fields:
+          - { name: year, label: Year, type: number }
+          - name: songs
+            label: Songs
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - { name: title, label: "Title", type: string }
+              - { name: artist, label: "Artist", type: string }
+              - { name: uri, label: "Spotify URI", type: string }
+              - { name: art, label: "Cover image link", type: string }
+  - name: shows
+    label: "Music: shows"
+    type: file
+    path: src/data/shows.json
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{date} {artist}"
+    fields:
+      - { name: artist, label: "Artist", type: string }
+      - { name: note, label: "Your description", type: text }
+      - { name: date, label: "Date (YYYY-MM-DD)", type: string }
+      - { name: venue, label: "Venue", type: string }
+      - { name: city, label: "City", type: string }
+      - { name: upcoming, label: "Coming up", type: boolean }
+      - { name: set, label: "Set type (dj, or blank)", type: string }
+      - { name: kind, label: "Kind", type: string }
+      - { name: saw, label: Artists you saw, type: string, list: true }
+      - name: release
+        label: Album shown
+        type: object
+        fields:
+          - { name: album, label: "Album", type: string }
+          - { name: by, label: "Artist, if different", type: string }
+          - { name: uri, label: "Spotify URI", type: string }
+          - { name: art, label: "Cover image link", type: string }
+  - name: eats
+    label: "Eats: pick something"
+    type: file
+    path: src/data/eats.json
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{name}"
+    fields:
+      - { name: name, label: "Name", type: string }
+      - { name: place, label: "Place", type: string }
+      - { name: note, label: "Your description", type: text }
+      - { name: pairing, label: "Best paired with", type: string }
+      - { name: id, label: "Icon (croissant, dumpling, noodles, cake)", type: string }
+  - name: places
+    label: "Eats: tables booked"
+    type: file
+    path: src/data/places.json
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{name}"
+    fields:
+      - { name: name, label: "Name", type: string }
+      - { name: note, label: "Your description", type: text }
+      - { name: city, label: "City", type: string }
+      - { name: date, label: "Date (YYYY-MM-DD)", type: string }
+  - name: text
+    label: Page intros and photos
+    type: file
+    path: src/data/text.json
+    fields:
+      - { name: musicIntro, label: Music intro, type: text }
+      - { name: eatsIntro, label: Eats intro, type: text }
+      - { name: bookClubBlurb, label: Book club blurb, type: text }
+      - { name: portolaPhotos, label: Portola polaroids, type: image, options: { multiple: true } }
+  - name: books
+    label: Books
+    type: file
+    path: src/data/books.json
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{title}"
+    fields:
+      - { name: title, label: "Title", type: string }
+      - { name: author, label: "Author", type: string }
+      - { name: shelf, label: "Shelf (personal or club)", type: string }
+      - { name: rating, label: "Rating (1 to 5)", type: number }
+      - { name: thoughts, label: "Your thoughts", type: text }
+      - { name: pairing, label: "Best paired with", type: string }
+      - { name: cover, label: "Cover image link", type: string }
+  - name: projects
+    label: Projects
+    type: file
+    path: src/data/projects.json
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{title}"
+    fields:
+      - { name: title, label: "Title", type: string }
+      - { name: text, label: "Description", type: text }
+      - { name: year, label: "Year", type: string }
+      - { name: tag, label: "Small label", type: string }
+      - { name: href, label: "Link", type: string }
+      - { name: group, label: "Group", type: string }
+      - { name: icon, label: "Icon", type: string }
+      - { name: polaroids, label: "Show blank polaroids", type: boolean }
+      - { name: photos, label: Photos, type: image, options: { multiple: true } }
+  - name: writing
+    label: Writing
+    type: file
+    path: src/data/writing.json
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{title}"
+    fields:
+      - { name: title, label: "Title", type: string }
+      - { name: text, label: "Description", type: text }
+      - { name: where, label: "Where", type: string }
+      - { name: href, label: "Link", type: string }

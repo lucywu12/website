@@ -1,7 +1,7 @@
 ---
-const { title, artist, art, uri } = Astro.props
+const { title, artist, art, uri, note } = Astro.props
 ---
-<button type="button" class="record" data-uri={uri} data-title={title} data-artist={artist} data-art={art} aria-label={`Play ${title} by ${artist}`}>
+<button type="button" class="record" data-uri={uri} data-title={title} data-artist={artist} data-art={art} data-note={note} aria-label={`Play ${title} by ${artist}`}>
   <span class="sleeve"><span class="vinyl"></span><img src={art} alt="" loading="lazy" /></span>
   <b>{title}</b><span>{artist}</span>
 </button>

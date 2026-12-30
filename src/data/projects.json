@@ -1,0 +1,129 @@
+[
+ {
+  "title": "RADISH",
+  "year": "2026",
+  "group": "research",
+  "icon": "scan",
+  "tag": "BodyMaps · Johns Hopkins",
+  "text": "A platform for learning to read 3D CT scans and detecting what is in them. Oral talk at RSNA 2026.",
+  "href": "https://bodymaps.wse.jhu.edu/"
+ },
+ {
+  "title": "Polygone",
+  "year": "2025",
+  "group": "research",
+  "icon": "leaf",
+  "tag": "Hopkins iGEM",
+  "text": "Enzymes against the microplastics that build up in farmed fish.",
+  "href": "https://2025.igem.wiki/hopkins/"
+ },
+ {
+  "title": "CaddisGraft",
+  "year": "2024",
+  "group": "research",
+  "icon": "dna",
+  "tag": "Hopkins iGEM",
+  "text": "A silk-based surgical mesh inspired by caddisflies.",
+  "href": "https://2024.igem.wiki/hopkins/"
+ },
+ {
+  "title": "Caddisilk",
+  "year": "2023",
+  "group": "research",
+  "icon": "dna",
+  "tag": "Hopkins iGEM",
+  "text": "Making the silk proteins of caddisfly larvae.",
+  "href": "https://2023.igem.wiki/hopkins/"
+ },
+ {
+  "title": "Compressing a genome",
+  "year": "",
+  "group": "research",
+  "icon": "fold",
+  "tag": "E-portfolio",
+  "text": "",
+  "href": "https://jhu.digication.com/lucy-wu-genome/about-me/published"
+ },
+ {
+  "title": "London train network",
+  "year": "",
+  "group": "research",
+  "icon": "train",
+  "tag": "Network science",
+  "text": "Looking at London’s railways as a graph.",
+  "href": "https://bdpedigo.github.io/networks-course/projects/wu.html"
+ },
+ {
+  "title": "ChromaChord",
+  "year": "2026",
+  "group": "hackathon",
+  "icon": "note",
+  "tag": "TreeHacks · 3rd Grand Prize, Suno Best Musical Hack",
+  "text": "A jazz assistant that listens as you improvise and suggests where to go next.",
+  "href": "https://devpost.com/software/chromachord",
+  "polaroids": true
+ },
+ {
+  "title": "Caren AI",
+  "year": "2025",
+  "group": "hackathon",
+  "icon": "phone",
+  "tag": "TreeHacks",
+  "text": "An AI voice agent that helps patients appeal denied insurance claims.",
+  "href": "https://devpost.com/software/caren-ai"
+ },
+ {
+  "title": "QuestBridge AI",
+  "year": "2024",
+  "group": "hackathon",
+  "icon": "bridge",
+  "tag": "HoyaHacks",
+  "text": "",
+  "href": ""
+ },
+ {
+  "title": "SentiShelter",
+  "year": "2023",
+  "group": "hackathon",
+  "icon": "house",
+  "tag": "Technica",
+  "text": "Sentiment analysis of how people talk about climate change and housing.",
+  "href": "https://devpost.com/software/sentishelter"
+ },
+ {
+  "title": "recoverWrite",
+  "year": "2023",
+  "group": "hackathon",
+  "icon": "pen",
+  "tag": "HopHacks",
+  "text": "Journaling to support recovery after a stroke.",
+  "href": "https://devpost.com/software/recoverwrite"
+ },
+ {
+  "title": "Konvert",
+  "year": "2022",
+  "group": "hackathon",
+  "icon": "leaf",
+  "tag": "GreenHacks",
+  "text": "",
+  "href": "https://www.greenhacksjhu.com/past-events/fall-2022"
+ },
+ {
+  "title": "Defense Tech Fellowship",
+  "year": "",
+  "group": "elsewhere",
+  "icon": "play",
+  "tag": "Palantir · video",
+  "text": "",
+  "href": "https://youtu.be/k6fHQhyOvXU"
+ },
+ {
+  "title": "Graphic design",
+  "year": "",
+  "group": "elsewhere",
+  "icon": "brush",
+  "tag": "Portfolio",
+  "text": "",
+  "href": "https://tinyurl.com/lucywudesigns"
+ }
+]

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro'
 import shows from '../data/shows.json'
+import text from '../data/text.json'
 import favorites from '../data/favorites.json'
 import Record from '../components/Record.astro'
 import Polaroids from '../components/Polaroids.astro'
@@ -19,6 +20,7 @@ const wrapped = favorites.wrapped
 ---
 <Base title="Music">
   <h1>Music</h1>
+  {text.musicIntro && <p class="blurb">{text.musicIntro}</p>}
   <div data-tabs class="music-tabs">
     <div class="chips">
       <button type="button" data-tab="records" aria-pressed="true">Record shop</button>
@@ -32,6 +34,7 @@ const wrapped = favorites.wrapped
           <div class="arm"></div>
           <p class="label" id="deck-label">pick a record</p>
         </div>
+        <p class="deck-note" id="deck-note" aria-live="polite"></p>
         <h3>On repeat lately</h3>
         <p class="artists">{favorites.artists.map((a: string) => <span>{a}</span>)}</p>
       </div>
@@ -66,8 +69,8 @@ const wrapped = favorites.wrapped
               <div class="face front">
                 <button type="button" class="turn" data-flip aria-label={`${s.artist}, ${s.city}, ${fmt(s.date)}. Show details`}></button>
                 <div class="art">
-                  {s.release ? <img src={s.release.art} alt="" loading="lazy" /> : <span class="poster">{s.artist}</span>}
-                  {s.release && (
+                  {s.release?.art ? <img src={s.release.art} alt="" loading="lazy" /> : <span class="poster">{s.artist}</span>}
+                  {s.release?.uri && (
                     <button type="button" class="listen" data-uri={s.release.uri} data-title={s.release.album} data-artist={s.release.by ?? s.artist} data-art={s.release.art} aria-label={`Play or pause ${s.release.album} by ${s.release.by ?? s.artist}`}>
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M8 5l11 7-11 7z" /><path class="stop" d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
                     </button>
@@ -79,8 +82,9 @@ const wrapped = favorites.wrapped
                 <b>{s.artist}</b>
                 <span>{s.venue}<br />{s.city}</span>
                 {s.kind && s.kind !== 'dj set' && s.kind !== 'festival' && <span class="album">{s.kind}</span>}
-                {s.saw && <span class="album">saw {s.saw.join(', ')}</span>}
-                {s.release && <em class="album">{s.release.album}</em>}
+                {s.saw?.length > 0 && <span class="album">saw {s.saw.join(', ')}</span>}
+                {s.release?.album && <em class="album">{s.release.album}</em>}
+                {s.note && <p class="note">{s.note}</p>}
                 <span class="actions"><button type="button" data-flip>turn back</button></span>
               </div>
             </div>
@@ -90,7 +94,7 @@ const wrapped = favorites.wrapped
         {g.id === 'dj' && (
           <section>
             <h2>Polaroids from Portola</h2>
-            <Polaroids caption="Portola 2026" />
+            <Polaroids photos={text.portolaPhotos?.length ? text.portolaPhotos : undefined} caption="Portola 2026" />
           </section>
         )}
       </div>

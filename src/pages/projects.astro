@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro'
 import Polaroids from '../components/Polaroids.astro'
-import { projects } from '../data/projects'
+import projects from '../data/projects.json'
 // Newest first; projects without a year go last.
-const years = [...new Set(projects.map((p) => p.year))].sort((a, b) => (b || '0').localeCompare(a || '0'))
+const list = projects as { title: string; year?: string; tag?: string; text?: string; href?: string; polaroids?: boolean; photos?: string[] }[]
+const years = [...new Set(list.map((p) => p.year || ''))].sort((a, b) => (b || '0').localeCompare(a || '0'))
 ---
 <Base title="Projects">
   <h1>Projects</h1>
@@ -11,12 +12,12 @@ const years = [...new Set(projects.map((p) => p.year))].sort((a, b) => (b || '0'
     <section class="year">
       <h2>{y || 'Also'}</h2>
       <ul>
-        {projects.filter((p) => p.year === y).map((p) => (
+        {list.filter((p) => (p.year || '') === y).map((p) => (
           <li>
             {p.href ? <a href={p.href}>{p.title}</a> : <b>{p.title}</b>}
             <span class="label">{p.tag}</span>
             {p.text && <p>{p.text}</p>}
-            {p.photos && <Polaroids photos={p.photos} caption={p.title} />}
+            {(p.polaroids || p.photos?.length) && <Polaroids photos={p.photos?.length ? p.photos : undefined} caption={p.title} />}
           </li>
         ))}
       </ul>

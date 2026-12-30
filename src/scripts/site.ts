@@ -3,7 +3,7 @@ const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = docume
 
 // Spotify is only loaded after the first click, so the site is silent until asked.
 // The dock lives outside <body>, which page transitions replace, so playback carries on.
-type Track = { uri: string; title: string; artist: string; art: string }
+type Track = { uri: string; title: string; artist: string; art: string; note?: string }
 let now: Track | null = null
 let playing = false
 let controller: any
@@ -22,6 +22,7 @@ function sync() {
   art.hidden = !now
   if (now) art.src = now.art
   $('#deck-label')!.textContent = now ? `${now.title} · ${now.artist}` : 'pick a record'
+  $('#deck-note')!.textContent = now?.note ?? ''
 }
 
 function openDock() {
@@ -51,7 +52,7 @@ function openDock() {
 function play(el: HTMLElement) {
   const next = el.dataset as unknown as Track
   if (now?.uri === next.uri && !dock?.hidden) return controller?.togglePlay()
-  now = { uri: next.uri, title: next.title, artist: next.artist, art: next.art }
+  now = { uri: next.uri, title: next.title, artist: next.artist, art: next.art, note: next.note }
   openDock()
   $<HTMLImageElement>('.disc img', dock!)!.src = now.art
   if (controller) {
